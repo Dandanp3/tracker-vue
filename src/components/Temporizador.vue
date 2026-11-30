@@ -23,6 +23,7 @@
 
     export default defineComponent({
         name: 'TemporizadorTarefa',
+        emits: ['aoTemporizadorFinalizado'],
         components: {
             CronometroTarefa
         },
@@ -43,6 +44,8 @@
             finalizar() {
                 this.cronometroRodando = false
                 clearInterval(this.cronometro)
+                this.$emit('aoTemporizadorFinalizado', this.tempoEmSegundos)
+                this.tempoEmSegundos = 0
             }
         }
     })
