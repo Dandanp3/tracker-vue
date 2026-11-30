@@ -1,5 +1,5 @@
 <template>
-    <div clas="box has-text-weight-bold">
+    <div class="box has-text-weight-bold">
         <slot></slot>
     </div>
 </template>

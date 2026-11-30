@@ -1,9 +1,9 @@
 <template>
-  <main class="columns is-gapless is-multiline">
+  <main class="columns is-gapless is-multiline modo-escuro">
     <div class="column is-one-quarter">
       <BarraLateral/>
     </div>
-    <div class="column is-three-quarter">
+    <div class="column is-three-quarter conteudo">
       <FormularioTarefa @aoSalvarTarefa="salvarTarefa"/>
       <div class="lista">
         <Tarefa v-for="(tarefa, index) in tarefas" :key="index" :tarefa="tarefa"/>
@@ -30,7 +30,8 @@ export default defineComponent({
   components: {
     BarraLateral,
     FormularioTarefa,
-    Tarefa
+    Tarefa,
+    Box
   },
   data() {
     return {
@@ -53,6 +54,20 @@ export default defineComponent({
 <style>
 .lista {
   padding: 1.25rem;
+}
+
+.main {
+  --bg-primario: #fff;
+  --texto-primario: #000;
+}
+
+main.modo-escuro {
+  --bg-primario: #2b2d42;
+  --texto-primario: #000;
+}
+
+.conteudo {
+  background-color: var(--bg-primario);
 }
 
 
